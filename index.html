@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For Ananya 💜🐼</title>
+  <style>
+    :root {
+      --bg-gradient: linear-gradient(135deg, #f3e8ff 0%, #e9d5ff 50%, #d8b4fe 100%);
+      --card-bg: rgba(255, 255, 255, 0.92);
+      --primary: #7e22ce;
+      --primary-light: #a855f7;
+      --accent: #ec4899;
+      --text-dark: #2e1065;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: var(--bg-gradient);
+      color: var(--text-dark);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow-x: hidden;
+    }
+
+    .stage {
+      width: 100%;
+      max-width: 450px;
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      border: 2px solid #ffffff;
+      border-radius: 28px;
+      padding: 28px 24px;
+      box-shadow: 0 20px 50px rgba(126, 34, 206, 0.2);
+      text-align: center;
+      position: relative;
+      transition: all 0.4s ease;
+    }
+
+    /* Panda Character & Movement */
+    .panda-area {
+      position: relative;
+      height: 175px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .panda-area.move-side {
+      transform: translateX(-85px) scale(0.8);
+    }
+
+    @keyframes bob {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .panda-svg {
+      width: 165px;
+      height: 165px;
+      animation: bob 2.2s ease-in-out infinite;
+    }
+
+    @keyframes strum {
+      0% { transform: rotate(0deg); }
+      25% { transform: rotate(-20deg); }
+      50% { transform: rotate(15deg); }
+      75% { transform: rotate(-12deg); }
+      100% { transform: rotate(0deg); }
+    }
+
+    .strumming {
+      transform-origin: 125px 135px;
+      animation: strum 0.35s ease-in-out infinite;
+    }
+
+    /* Speech Bubble */
+    .speech-bubble {
+      background: #ffffff;
+      border: 2px solid #d8b4fe;
+      border-radius: 20px;
+      padding: 18px 20px;
+      margin: 12px 0 20px;
+      font-size: 1.02rem;
+      line-height: 1.55;
+      font-weight: 500;
+      color: var(--text-dark);
+      box-shadow: 0 8px 20px rgba(168, 85, 247, 0.12);
+      position: relative;
+      min-height: 95px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+    }
+
+    .speech-bubble::before {
+      content: "";
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-width: 0 12px 12px;
+      border-style: solid;
+      border-color: transparent transparent #d8b4fe;
+    }
+
+    /* Wall of Favorites */
+    .wall-panel {
+      display: none;
+      background: #faf5ff;
+      border: 2px dashed #c084fc;
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 18px;
+      animation: fadeIn 0.5s ease forwards;
+    }
+
+    .wall-title {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--primary);
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .memory-card {
+      background: #ffffff;
+      border-left: 4px solid var(--primary-light);
+      padding: 12px;
+      border-radius: 10px;
+      text-align: left;
+      margin-bottom: 8px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.04);
+    }
+
+    .memory-date {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .memory-text {
+      font-size: 0.92rem;
+      color: var(--text-dark);
+      margin-top: 2px;
+    }
+
+    /* Scene 1: Anatomical Heart & 4-Corner Photos */
+    .heart-scene {
+      display: none;
+      position: relative;
+      padding: 34px 12px 14px;
+      animation: popIn 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    .corner-photo {
+      position: absolute;
+      width: 78px;
+      height: 78px;
+      border-radius: 18px;
+      background: #f3e8ff;
+      border: 3px solid #a855f7;
+      box-shadow: 0 8px 20px rgba(126, 34, 206, 0.28);
+      overflow: hidden;
+      z-index: 5;
+    }
+
+    .corner-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+    }
+
+    .tl { top: 0; left: 0; transform: rotate(-8deg); }
+    .tr { top: 0; right: 0; transform: rotate(8deg); }
+    .bl { bottom: 34px; left: 0; transform: rotate(6deg); }
+    .br { bottom: 34px; right: 0; transform: rotate(-6deg); }
+
+    .anatomical-heart-wrapper {
+      position: relative;
+      width: 240px;
+      height: 240px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: heartbeat 1.35s infinite;
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      18% { transform: scale(1.07); }
+      35% { transform: scale(1); }
+      52% { transform: scale(1.05); }
+    }
+
+    @keyframes veinPulse {
+      0%, 100% { stroke-opacity: 0.75; filter: drop-shadow(0 0 2px #f0abfc); }
+      50% { stroke-opacity: 1; filter: drop-shadow(0 0 6px #ffffff); }
+    }
+
+    .vein-path {
+      animation: veinPulse 1.35s infinite;
+    }
+
+    /* Scene 2: Brain & "Sinking in Her Eyes" Vortex Effect */
+    .brain-scene {
+      display: none;
+      position: relative;
+      padding: 16px 10px;
+      animation: fadeIn 0.6s ease forwards;
+    }
+
+    .brain-container {
+      position: relative;
+      width: 270px;
+      height: 250px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Hypnotic Sinking Vortex Rings */
+    .vortex-ring {
+      position: absolute;
+      border-radius: 50%;
+      border: 2px solid rgba(168, 85, 247, 0.65);
+      box-shadow: 0 0 18px rgba(192, 132, 252, 0.5);
+      animation: sinkSpiral 3.2s linear infinite;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .ring-1 { width: 170px; height: 170px; animation-delay: 0s; }
+    .ring-2 { width: 170px; height: 170px; animation-delay: 1.05s; }
+    .ring-3 { width: 170px; height: 170px; animation-delay: 2.1s; }
+
+    @keyframes sinkSpiral {
+      0% {
+        transform: scale(1.25) rotate(0deg);
+        opacity: 0;
+      }
+      30% {
+        opacity: 0.9;
+      }
+      100% {
+        transform: scale(0.15) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    /* Center Eyes Portal */
+    .eyes-portal {
+      position: absolute;
+      width: 138px;
+      height: 82px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 3px solid #f0abfc;
+      box-shadow: 0 0 28px rgba(147, 51, 234, 0.85), inset 0 0 15px rgba(46, 16, 101, 0.8);
+      z-index: 4;
+      animation: eyeZoomSink 4s ease-in-out infinite alternate;
+    }
+
+    .eyes-portal img {
+      width: 100%;
+      height: 240%;
+      object-fit: cover;
+      /* Crops right onto her eyes in photo2.jpg */
+      object-position: 50% 24%;
+      filter: contrast(1.08) saturate(1.15);
+    }
+
+    @keyframes eyeZoomSink {
+      0% { transform: scale(0.95); box-shadow: 0 0 18px #a855f7; }
+      100% { transform: scale(1.12); box-shadow: 0 0 36px #ec4899; }
+    }
+
+    .sinking-caption {
+      margin-top: 14px;
+      font-size: 1.08rem;
+      font-weight: 800;
+      background: linear-gradient(90deg, #6b21a8, #db2777, #6b21a8);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmerText 3s linear infinite;
+    }
+
+    @keyframes shimmerText {
+      to { background-position: 200% center; }
+    }
+
+    /* Buttons */
+    .btn {
+      background: linear-gradient(135deg, #9333ea, #7e22ce);
+      color: #ffffff;
+      border: none;
+      padding: 13px 26px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(126, 34, 206, 0.3);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      margin-top: 10px;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(126, 34, 206, 0.4);
+    }
+
+    .btn:active {
+      transform: scale(0.96);
+    }
+
+    /* Floating Notes / Hearts */
+    .floater {
+      position: absolute;
+      font-size: 1.4rem;
+      pointer-events: none;
+      animation: floatUp 1.6s ease-out forwards;
+      z-index: 10;
+    }
+
+    @keyframes floatUp {
+      0% { opacity: 1; transform: translateY(0) scale(0.8); }
+      100% { opacity: 0; transform: translateY(-100px) scale(1.3); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.6); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="stage" id="stage">
+    <!-- Panda Dressed in Lavender -->
+    <div class="panda-area" id="pandaArea">
+      <svg class="panda-svg" viewBox="0 0 200 200" xmlns="http://w3.org">
+        <!-- Ears -->
+        <circle cx="58" cy="48" r="18" fill="#1e1b4b" />
+        <circle cx="142" cy="48" r="18" fill="#1e1b4b" />
+        <!-- Cute Lavender Bow -->
+        <polygon points="135,34 148,26 146,42" fill="#a855f7" />
+        <polygon points="157,38 148,26 146,42" fill="#c084fc" />
+        <circle cx="147" cy="34" r="3.5" fill="#f3e8ff" />
+
+        <!-- Body wearing Lavender Hoodie -->
+        <ellipse cx="100" cy="145" rx="47" ry="42" fill="#c084fc" />
+        <path d="M62 122 Q100 138 138 122 L144 165 Q100 178 56 165 Z" fill="#a855f7" />
+        <line x1="92" y1="126" x2="90" y2="146" stroke="#f3e8ff" stroke-width="2.5" stroke-linecap="round" />
+        <line x1="108" y1="126" x2="110" y2="146" stroke="#f3e8ff" stroke-width="2.5" stroke-linecap="round" />
+
